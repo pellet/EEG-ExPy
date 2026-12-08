@@ -71,6 +71,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/streaming.html">Initiating an EEG Stream</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started/streaming.html#supported-devices">Supported Devices</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting_started/streaming.html#muse-s-athena">Muse S Athena</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../getting_started/streaming.html#interaxon-muse">Interaxon Muse</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../getting_started/streaming.html#using-the-muse-on-windows">Using the Muse on Windows</a></li>
 </ul>
@@ -504,21 +505,26 @@ to download the full example code.</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Loading these files:
 
-/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.20.04.csv
-
-/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.22.51.csv
-
 /home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.25.17.csv
-
-/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.32.15.csv
-
-/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.27.36.csv
 
 /home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.29.57.csv
 
+/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.22.51.csv
+
+/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.27.36.csv
+
+/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.20.04.csv
+
+/home/runner/.eegnb/data/visual-SSVEP/eegnb_examples/muse2016/subject0001/session001/data_2017-09-14-21.32.15.csv
 
 
 
+
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+['TP9', 'AF7', 'AF8', 'TP10', 'POz', 'stim']
+Creating RawArray with float64 data, n_channels=6, n_times=30720
+    Range : 0 ... 30719 =      0.000 ...   119.996 secs
+Ready.
 ['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
 ['TP9', 'AF7', 'AF8', 'TP10', 'POz', 'stim']
 Creating RawArray with float64 data, n_channels=6, n_times=30732
@@ -541,18 +547,13 @@ Creating RawArray with float64 data, n_channels=6, n_times=30732
 Ready.
 ['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
 ['TP9', 'AF7', 'AF8', 'TP10', 'POz', 'stim']
-Creating RawArray with float64 data, n_channels=6, n_times=30720
-    Range : 0 ... 30719 =      0.000 ...   119.996 secs
-Ready.
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-['TP9', 'AF7', 'AF8', 'TP10', 'POz', 'stim']
 Creating RawArray with float64 data, n_channels=6, n_times=30732
     Range : 0 ... 30731 =      0.000 ...   120.043 secs
 Ready.
-Marking edge at 30732 samples (maps to 120.047 sec)
-Marking edge at 61464 samples (maps to 240.094 sec)
+Marking edge at 30720 samples (maps to 120.000 sec)
+Marking edge at 61452 samples (maps to 240.047 sec)
 Marking edge at 92184 samples (maps to 360.094 sec)
-Marking edge at 122916 samples (maps to 480.141 sec)
+Marking edge at 122904 samples (maps to 480.094 sec)
 Marking edge at 153636 samples (maps to 600.141 sec)
 </pre></div>
 </div>
@@ -685,7 +686,7 @@ Cov + MDM
 CSP + Cov + TS
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.368 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.383 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-visual-ssvep-02r-ssvep-decoding-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a74331ba25f1e4b93e2ecf2b3efd4a13/02r__ssvep_decoding.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">02r__ssvep_decoding.ipynb</span></code></a></p>

@@ -71,6 +71,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/streaming.html">Initiating an EEG Stream</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started/streaming.html#supported-devices">Supported Devices</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting_started/streaming.html#muse-s-athena">Muse S Athena</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../getting_started/streaming.html#interaxon-muse">Interaxon Muse</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../getting_started/streaming.html#using-the-muse-on-windows">Using the Muse on Windows</a></li>
 </ul>
@@ -502,36 +503,21 @@ dataset, and compares them in terms of classification performance.</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Loading these files:
 
-/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.35.26.csv
-
-/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.32.50.csv
-
-/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.40.17.csv
-
 /home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.42.33.csv
 
 /home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.30.01.csv
 
+/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.40.17.csv
+
+/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.32.50.csv
+
 /home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.45.08.csv
 
+/home/runner/.eegnb/data/visual-N170/eegnb_examples/muse2016/subject0001/session001/data_2017-09-13-15.35.26.csv
 
 
 
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-Creating RawArray with float64 data, n_channels=6, n_times=30732
-    Range : 0 ... 30731 =      0.000 ...   120.043 secs
-Ready.
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-Creating RawArray with float64 data, n_channels=6, n_times=30732
-    Range : 0 ... 30731 =      0.000 ...   120.043 secs
-Ready.
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
-Creating RawArray with float64 data, n_channels=6, n_times=30732
-    Range : 0 ... 30731 =      0.000 ...   120.043 secs
-Ready.
+
 ['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
 ['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
 Creating RawArray with float64 data, n_channels=6, n_times=30720
@@ -547,9 +533,24 @@ Ready.
 Creating RawArray with float64 data, n_channels=6, n_times=30732
     Range : 0 ... 30731 =      0.000 ...   120.043 secs
 Ready.
-Marking edge at 30732 samples (maps to 120.047 sec)
-Marking edge at 61464 samples (maps to 240.094 sec)
-Marking edge at 92196 samples (maps to 360.141 sec)
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+Creating RawArray with float64 data, n_channels=6, n_times=30732
+    Range : 0 ... 30731 =      0.000 ...   120.043 secs
+Ready.
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+Creating RawArray with float64 data, n_channels=6, n_times=30732
+    Range : 0 ... 30731 =      0.000 ...   120.043 secs
+Ready.
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+['TP9', 'AF7', 'AF8', 'TP10', 'Right AUX', 'stim']
+Creating RawArray with float64 data, n_channels=6, n_times=30732
+    Range : 0 ... 30731 =      0.000 ...   120.043 secs
+Ready.
+Marking edge at 30720 samples (maps to 120.000 sec)
+Marking edge at 61452 samples (maps to 240.047 sec)
+Marking edge at 92184 samples (maps to 360.094 sec)
 Marking edge at 122916 samples (maps to 480.141 sec)
 Marking edge at 153648 samples (maps to 600.188 sec)
 </pre></div>
@@ -717,9 +718,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header general-18bb254c-efe7-4bb9-80a9-606f3431db0e"
+<tr class="mne-repr-section-header general-c0c76aa0-da9b-4194-a60a-b977660d5894"
      title="Hide section"
-    onclick="toggleVisibility('general-18bb254c-efe7-4bb9-80a9-606f3431db0e')">
+    onclick="toggleVisibility('general-c0c76aa0-da9b-4194-a60a-b977660d5894')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -731,26 +732,26 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element general-18bb254c-efe7-4bb9-80a9-606f3431db0e ">
+<tr class="repr-element general-c0c76aa0-da9b-4194-a60a-b977660d5894 ">
     <td class="mne-repr-section-toggle"></td>
     <td>MNE object type</td>
     <td>RawArray</td>
 </tr>
-<tr class="repr-element general-18bb254c-efe7-4bb9-80a9-606f3431db0e ">
+<tr class="repr-element general-c0c76aa0-da9b-4194-a60a-b977660d5894 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Measurement date</td>
 
     <td>Unknown</td>
 
 </tr>
-<tr class="repr-element general-18bb254c-efe7-4bb9-80a9-606f3431db0e ">
+<tr class="repr-element general-c0c76aa0-da9b-4194-a60a-b977660d5894 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Participant</td>
 
     <td>Unknown</td>
 
 </tr>
-<tr class="repr-element general-18bb254c-efe7-4bb9-80a9-606f3431db0e ">
+<tr class="repr-element general-c0c76aa0-da9b-4194-a60a-b977660d5894 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Experimenter</td>
 
@@ -765,9 +766,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header acquisition-e58476ea-6414-4467-8d88-2a30b8f8b1f8"
+<tr class="mne-repr-section-header acquisition-296254f9-0d10-41cb-a2d0-bc977fb337cb"
      title="Hide section"
-    onclick="toggleVisibility('acquisition-e58476ea-6414-4467-8d88-2a30b8f8b1f8')">
+    onclick="toggleVisibility('acquisition-296254f9-0d10-41cb-a2d0-bc977fb337cb')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -779,7 +780,7 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element acquisition-e58476ea-6414-4467-8d88-2a30b8f8b1f8 ">
+<tr class="repr-element acquisition-296254f9-0d10-41cb-a2d0-bc977fb337cb ">
     <td class="mne-repr-section-toggle"></td>
     <td>Duration</td>
     <td>00:12:01 (HH:MM:SS)</td>
@@ -792,14 +793,14 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="repr-element acquisition-e58476ea-6414-4467-8d88-2a30b8f8b1f8 ">
+<tr class="repr-element acquisition-296254f9-0d10-41cb-a2d0-bc977fb337cb ">
     <td class="mne-repr-section-toggle"></td>
     <td>Sampling frequency</td>
     <td>256.00 Hz</td>
 </tr>
 
 
-<tr class="repr-element acquisition-e58476ea-6414-4467-8d88-2a30b8f8b1f8 ">
+<tr class="repr-element acquisition-296254f9-0d10-41cb-a2d0-bc977fb337cb ">
     <td class="mne-repr-section-toggle"></td>
     <td>Time points</td>
     <td>184,380</td>
@@ -814,9 +815,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4"
+<tr class="mne-repr-section-header channels-a8cd5637-2e86-4bd8-b491-620af502341b"
      title="Hide section"
-    onclick="toggleVisibility('channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4')">
+    onclick="toggleVisibility('channels-a8cd5637-2e86-4bd8-b491-620af502341b')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -829,7 +830,7 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="repr-element channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4 ">
+<tr class="repr-element channels-a8cd5637-2e86-4bd8-b491-620af502341b ">
     <td class="mne-repr-section-toggle"></td>
     <td>EEG</td>
     <td>
@@ -842,7 +843,7 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4 ">
+<tr class="repr-element channels-a8cd5637-2e86-4bd8-b491-620af502341b ">
     <td class="mne-repr-section-toggle"></td>
     <td>misc</td>
     <td>
@@ -855,7 +856,7 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4 ">
+<tr class="repr-element channels-a8cd5637-2e86-4bd8-b491-620af502341b ">
     <td class="mne-repr-section-toggle"></td>
     <td>Stimulus</td>
     <td>
@@ -868,7 +869,7 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element channels-0f71785a-b8dd-49bb-9307-e7bcbe548ec4 ">
+<tr class="repr-element channels-a8cd5637-2e86-4bd8-b491-620af502341b ">
     <td class="mne-repr-section-toggle"></td>
     <td>Head & sensor digitization</td>
 
@@ -883,9 +884,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header filters-20865e04-4894-4691-9f18-337a4b214a83"
+<tr class="mne-repr-section-header filters-43798506-1c1e-4ff9-94d5-2654f82b8184"
      title="Hide section"
-    onclick="toggleVisibility('filters-20865e04-4894-4691-9f18-337a4b214a83')">
+    onclick="toggleVisibility('filters-43798506-1c1e-4ff9-94d5-2654f82b8184')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -897,14 +898,14 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element filters-20865e04-4894-4691-9f18-337a4b214a83 ">
+<tr class="repr-element filters-43798506-1c1e-4ff9-94d5-2654f82b8184 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Highpass</td>
     <td>1.00 Hz</td>
 </tr>
 
 
-<tr class="repr-element filters-20865e04-4894-4691-9f18-337a4b214a83 ">
+<tr class="repr-element filters-43798506-1c1e-4ff9-94d5-2654f82b8184 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Lowpass</td>
     <td>30.00 Hz</td>
@@ -1084,9 +1085,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header general-829f7053-5035-4eda-b1fc-9f08be6c7811"
+<tr class="mne-repr-section-header general-f4c124a4-8a28-4960-97f7-adc60ef1ab42"
      title="Hide section"
-    onclick="toggleVisibility('general-829f7053-5035-4eda-b1fc-9f08be6c7811')">
+    onclick="toggleVisibility('general-f4c124a4-8a28-4960-97f7-adc60ef1ab42')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -1098,26 +1099,26 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element general-829f7053-5035-4eda-b1fc-9f08be6c7811 ">
+<tr class="repr-element general-f4c124a4-8a28-4960-97f7-adc60ef1ab42 ">
     <td class="mne-repr-section-toggle"></td>
     <td>MNE object type</td>
     <td>Epochs</td>
 </tr>
-<tr class="repr-element general-829f7053-5035-4eda-b1fc-9f08be6c7811 ">
+<tr class="repr-element general-f4c124a4-8a28-4960-97f7-adc60ef1ab42 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Measurement date</td>
 
     <td>Unknown</td>
 
 </tr>
-<tr class="repr-element general-829f7053-5035-4eda-b1fc-9f08be6c7811 ">
+<tr class="repr-element general-f4c124a4-8a28-4960-97f7-adc60ef1ab42 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Participant</td>
 
     <td>Unknown</td>
 
 </tr>
-<tr class="repr-element general-829f7053-5035-4eda-b1fc-9f08be6c7811 ">
+<tr class="repr-element general-f4c124a4-8a28-4960-97f7-adc60ef1ab42 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Experimenter</td>
 
@@ -1132,9 +1133,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header acquisition-79123fa7-52d1-419a-b627-6e9447255609"
+<tr class="mne-repr-section-header acquisition-062ef22d-9972-4e04-ad55-3c727716c301"
      title="Hide section"
-    onclick="toggleVisibility('acquisition-79123fa7-52d1-419a-b627-6e9447255609')">
+    onclick="toggleVisibility('acquisition-062ef22d-9972-4e04-ad55-3c727716c301')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -1149,14 +1150,14 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Total number of events</td>
     <td>1127</td>
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Events counts</td>
 
@@ -1173,35 +1174,35 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Time range</td>
     <td>-0.102 – 0.801 s</td>
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Baseline</td>
     <td>off</td>
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Sampling frequency</td>
     <td>256.00 Hz</td>
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Time points</td>
     <td>232</td>
 </tr>
 
 
-<tr class="repr-element acquisition-79123fa7-52d1-419a-b627-6e9447255609 ">
+<tr class="repr-element acquisition-062ef22d-9972-4e04-ad55-3c727716c301 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Metadata</td>
     <td>No metadata set</td>
@@ -1215,9 +1216,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header channels-7fe4dd34-72c7-427f-a160-afc680de0c3b"
+<tr class="mne-repr-section-header channels-1fa1d6be-887f-47ef-af5b-37d5dff1a423"
      title="Hide section"
-    onclick="toggleVisibility('channels-7fe4dd34-72c7-427f-a160-afc680de0c3b')">
+    onclick="toggleVisibility('channels-1fa1d6be-887f-47ef-af5b-37d5dff1a423')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -1230,7 +1231,7 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="repr-element channels-7fe4dd34-72c7-427f-a160-afc680de0c3b ">
+<tr class="repr-element channels-1fa1d6be-887f-47ef-af5b-37d5dff1a423 ">
     <td class="mne-repr-section-toggle"></td>
     <td>EEG</td>
     <td>
@@ -1243,7 +1244,7 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element channels-7fe4dd34-72c7-427f-a160-afc680de0c3b ">
+<tr class="repr-element channels-1fa1d6be-887f-47ef-af5b-37d5dff1a423 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Head & sensor digitization</td>
 
@@ -1258,9 +1259,9 @@ this file apply (plus whatever default styling the IDE applies).
 
 
 
-<tr class="mne-repr-section-header filters-da78dcb3-0380-4a4f-b82e-7808bbb79307"
+<tr class="mne-repr-section-header filters-155f1c87-796a-47ce-9496-6cdc4221dbf5"
      title="Hide section"
-    onclick="toggleVisibility('filters-da78dcb3-0380-4a4f-b82e-7808bbb79307')">
+    onclick="toggleVisibility('filters-155f1c87-796a-47ce-9496-6cdc4221dbf5')">
     <th class="mne-repr-section-toggle">
         <button >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
@@ -1272,14 +1273,14 @@ this file apply (plus whatever default styling the IDE applies).
 </tr>
 
 
-<tr class="repr-element filters-da78dcb3-0380-4a4f-b82e-7808bbb79307 ">
+<tr class="repr-element filters-155f1c87-796a-47ce-9496-6cdc4221dbf5 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Highpass</td>
     <td>1.00 Hz</td>
 </tr>
 
 
-<tr class="repr-element filters-da78dcb3-0380-4a4f-b82e-7808bbb79307 ">
+<tr class="repr-element filters-155f1c87-796a-47ce-9496-6cdc4221dbf5 ">
     <td class="mne-repr-section-toggle"></td>
     <td>Lowpass</td>
     <td>30.00 Hz</td>
@@ -1343,7 +1344,7 @@ XdawnCov + MDM
 </span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span><span class="w">
 </span><span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_02r__n170_decoding_001.png" srcset="../../_images/sphx_glr_02r__n170_decoding_001.png" alt="02r  n170 decoding" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 28.851 seconds)</p>
+<img src="../../_images/sphx_glr_02r__n170_decoding_001.png" srcset="../../_images/sphx_glr_02r__n170_decoding_001.png" alt="02r  n170 decoding" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 30.683 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-visual-n170-02r-n170-decoding-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/872178a6cf309a4de1aa7d759d171a7b/02r__n170_decoding.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">02r__n170_decoding.ipynb</span></code></a></p>
