@@ -370,24 +370,25 @@ class BaseExperiment(ABC):
         # Record experiment until a key is pressed or duration has expired.
         record_start_time = time()
 
-        self._run_trial_loop(record_start_time, self.duration)
+        try:
+            self._run_trial_loop(record_start_time, self.duration)
 
-        # Clearing the screen for the next trial
-        event.clearEvents()
+            # Clearing the screen for the next trial
+            event.clearEvents()
+        finally:
+            # Surface any optional-subscriber failures whose repeats were suppressed.
+            for callback, count in self._subscriber_failures.items():
+                logger.warning("marker subscriber %s failed on %d marker(s)", callback, count)
 
-        # Surface any optional-subscriber failures whose repeats were suppressed.
-        for callback, count in self._subscriber_failures.items():
-            logger.warning("marker subscriber %s failed on %d marker(s)", callback, count)
+            # Closing the EEG stream
+            if self.eeg:
+                self.eeg.stop()
 
-        # Closing the EEG stream
-        if self.eeg:
-            self.eeg.stop()
+            if self.use_vr:
+                self.vr.save_telemetry(self.save_fn)
 
-        if self.use_vr:
-            self.vr.save_telemetry(self.save_fn)
-
-        # Closing the window
-        self.window.close()
+            # Closing the window
+            self.window.close()
 
     def subscribe_marker(self, callback: MarkerSubscriber, raise_on_error: bool = True):
         """Register a marker subscriber: callable(marker, timestamp).
