@@ -58,7 +58,7 @@ class BaseExperiment(ABC):
         self.instruction_text = """\nWelcome to the {} experiment!\nStay still, focus on the centre of the screen, and try not to blink. \nThis block will run for %s seconds.\n
         Press spacebar to continue. \n""".format(self.exp_name)
         self.duration = duration
-        self.eeg: EEG = eeg
+        self.eeg: Optional[EEG] = eeg
         self.devices = devices if devices is not None else []
         self.save_fn = save_fn
         self.n_trials = n_trials
