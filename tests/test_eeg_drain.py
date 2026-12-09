@@ -66,3 +66,11 @@ def test_drain_ignores_non_brainflow_backends():
     eeg.backend = "muselsl"
     eeg.drain()
     assert eeg._drained == []
+
+
+def test_drain_leaves_the_athena_buffer_for_stop():
+    eeg = _eeg_with([np.ones((4, 3))])
+    eeg.device_name = "museS_athena_bfn"
+    eeg.board.get_board_data = lambda: pytest.fail("drain read the Athena buffer")
+    eeg.drain()
+    assert eeg._drained == []

@@ -409,6 +409,8 @@ class EEG:
     def drain_brainflow(self):
         if getattr(self, "backend", None) != "brainflow" or not self.stream_started:
             return
+        if getattr(self, "device_name", None) == "museS_athena_bfn":
+            return
         chunk = self.board.get_board_data()
         if chunk is not None and getattr(chunk, "size", 0):
             self._drained.append(chunk)
