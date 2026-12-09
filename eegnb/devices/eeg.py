@@ -545,8 +545,20 @@ class EEG:
         return ch_names, eeg_data, timestamps
 
     def _brainflow_push_sample(self, marker):
-        last_timestamp = self.board.get_current_board_data(1)[self.timestamp_channel][0]
-        self.markers.append([marker, last_timestamp])
+        newest = self.board.get_current_board_data(1)[self.timestamp_channel]
+        if not len(newest):
+            newest = self._last_drained_timestamps()
+        self.markers.append([marker, newest[-1]])
+
+    def _last_drained_timestamps(self):
+        for block in reversed(self._drained):
+            if self.device_name == "museS_athena_bfn":
+                timestamps = block["default"].index
+            else:
+                timestamps = block[self.timestamp_channel]
+            if len(timestamps):
+                return timestamps
+        return []
 
     def get_recent_streams(self, n_samples=256):
         """Return Athena's default, auxiliary and ancillary frames, indexed by

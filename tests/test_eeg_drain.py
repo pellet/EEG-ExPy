@@ -19,6 +19,9 @@ class _StubBoard:
     def get_board_data(self):
         return self._chunks.pop(0) if self._chunks else np.empty((4, 0))
 
+    def get_current_board_data(self, count):
+        return np.empty((4, 0))
+
     def stop_stream(self):
         self.stopped = True
 
@@ -32,6 +35,9 @@ def _eeg_with(chunks):
     eeg.stream_started = True
     eeg.save_fn = None
     eeg._drained = []
+    eeg.device_name = "synthetic"
+    eeg.timestamp_channel = 3
+    eeg.markers = []
     eeg.board = _StubBoard(chunks)
     return eeg
 
@@ -72,6 +78,15 @@ def test_drain_ignores_non_brainflow_backends():
     eeg.backend = "muselsl"
     eeg.drain()
     assert eeg._drained == []
+
+
+def test_a_marker_pushed_straight_after_a_drain_lands_on_the_last_drained_sample():
+    a = np.arange(12, dtype=float).reshape(4, 3)
+    eeg = _eeg_with([a, np.empty((4, 0))])
+    eeg.drain()
+    eeg.drain()
+    eeg.push_sample(marker=7, timestamp=0)
+    assert eeg.markers == [[7, a[3, -1]]]
 
 
 class _AthenaBuffer:
@@ -153,3 +168,15 @@ def test_a_live_athena_read_ignores_drained_blocks(monkeypatch, tmp_path):
     np.testing.assert_allclose(eeg.get_recent_streams(256)["default"].index, expected)
     np.testing.assert_allclose(eeg.get_recent(256).index, expected)
     assert len(eeg._drained) == 1
+
+
+def test_an_athena_marker_pushed_straight_after_a_drain_is_saved(monkeypatch, tmp_path):
+    eeg, buffer = _athena(monkeypatch, tmp_path)
+    buffer.record(6)
+    eeg.drain()
+    eeg.push_sample(marker=7, timestamp=0)
+    buffer.record(2)
+    eeg.stop()
+    trial = pd.read_csv(tmp_path / "trial.csv")
+    marked = trial.loc[trial["stim"] == 7, "timestamps"]
+    np.testing.assert_allclose(marked, [_timestamps(256, 6)[-1]])
