@@ -416,12 +416,7 @@ class EEG:
                 self._last_drained_timestamp = self._drained[-1]["default"].index[-1]
             if self.save_fn:
                 try:
-                    recording = Path(self.save_fn)
-                    directory = recording.parent / (recording.stem + "_streams")
-                    directory.mkdir(exist_ok=True)
-                    for name in self._drained[-1]:
-                        pd.concat([block[name] for block in self._drained]).to_csv(
-                            directory / (name + ".csv"))
+                    self._write_recording(*self._save_athena_streams())
                 except Exception as exc:
                     logger.warning("could not flush partial recording: %s", exc)
             return
@@ -445,16 +440,7 @@ class EEG:
     def _write_brainflow_csv(self, data):
         if data is None or getattr(data, "size", 0) == 0:
             return
-        ch_names, eeg_data, timestamps = self._brainflow_extract(data)
-        stim_array = create_stim_array(timestamps, self.markers)
-        timestamps = timestamps[..., None]
-        total_data = np.append(timestamps, eeg_data, 1)
-        total_data = np.append(total_data, stim_array, 1)
-        # Subtract five seconds of settling time from beginning
-        total_data = total_data[5 * self.sfreq :]
-        pd.DataFrame(total_data,
-                     columns=["timestamps"] + ch_names + ["stim"]).to_csv(
-            self.save_fn, index=False)
+        self._write_recording(*self._brainflow_extract(data))
 
     def _stop_brainflow(self):
         """This functions kills the brainflow backend and saves the data to a CSV file."""
@@ -463,25 +449,11 @@ class EEG:
         if self.device_name == "museS_athena_bfn":
             try:
                 self.board.stop_stream()
-                streams = self._read_athena_streams()
+                self._drained.append(self._read_athena_streams())
             finally:
                 self.board.release_session()
                 self.stream_started = False
-            streams = {name: pd.concat([block[name] for block in self._drained] + [frame])
-                       for name, frame in streams.items()}
-            recording = Path(self.save_fn)
-            directory = recording.parent / (recording.stem + "_streams")
-            directory.mkdir(exist_ok=True)
-            for name, frame in streams.items():
-                frame.to_csv(directory / (name + ".csv"))
-            if self.include_all_streams:
-                output = self._align_athena_streams(streams)
-            else:
-                names = self.channels if self.ch_names is None else self.ch_names
-                output = streams["default"][list(names)]
-            ch_names = list(output.columns)
-            eeg_data = output.to_numpy()
-            timestamps = output.index.to_numpy()
+            ch_names, eeg_data, timestamps = self._save_athena_streams()
         else:
             self._drained.append(self.board.get_board_data())  # will clear board buffer
             data = self._drained_data()
@@ -489,7 +461,24 @@ class EEG:
             self.board.release_session()
             ch_names, eeg_data, timestamps = self._brainflow_extract(data)
 
+        self._write_recording(ch_names, eeg_data, timestamps)
 
+    def _save_athena_streams(self):
+        streams = {name: pd.concat([block[name] for block in self._drained])
+                   for name in self._drained[-1]}
+        recording = Path(self.save_fn)
+        directory = recording.parent / (recording.stem + "_streams")
+        directory.mkdir(exist_ok=True)
+        for name, frame in streams.items():
+            frame.to_csv(directory / (name + ".csv"))
+        if self.include_all_streams:
+            output = self._align_athena_streams(streams)
+        else:
+            names = self.channels if self.ch_names is None else self.ch_names
+            output = streams["default"][list(names)]
+        return list(output.columns), output.to_numpy(), output.index.to_numpy()
+
+    def _write_recording(self, ch_names, eeg_data, timestamps):
         # Create a column for the stimuli to append to the EEG data
         stim_array = create_stim_array(timestamps, self.markers)
         timestamps = timestamps[..., None]

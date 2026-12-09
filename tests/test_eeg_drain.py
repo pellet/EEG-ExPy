@@ -180,3 +180,14 @@ def test_an_athena_marker_pushed_straight_after_a_drain_is_saved(monkeypatch, tm
     trial = pd.read_csv(tmp_path / "trial.csv")
     marked = trial.loc[trial["stim"] == 7, "timestamps"]
     np.testing.assert_allclose(marked, [_timestamps(256, 6)[-1]])
+
+
+def test_draining_an_athena_writes_the_recording_with_its_markers(monkeypatch, tmp_path):
+    eeg, buffer = _athena(monkeypatch, tmp_path)
+    buffer.record(6)
+    eeg.push_sample(marker=7, timestamp=0)
+    eeg.drain()
+    trial = pd.read_csv(tmp_path / "trial.csv")
+    np.testing.assert_allclose(trial["timestamps"], _timestamps(256, 6)[5 * 256:])
+    marked = trial.loc[trial["stim"] == 7, "timestamps"]
+    np.testing.assert_allclose(marked, [_timestamps(256, 6)[-1]])
