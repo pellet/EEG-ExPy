@@ -35,7 +35,7 @@ def _eeg_with(chunks):
     eeg.stream_started = True
     eeg.save_fn = None
     eeg._drained = []
-    eeg.device_name = "synthetic"
+    eeg._last_drained_timestamp = None
     eeg.timestamp_channel = 3
     eeg.markers = []
     eeg.board = _StubBoard(chunks)

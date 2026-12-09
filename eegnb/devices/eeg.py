@@ -118,6 +118,7 @@ class EEG:
         self.config = config
         self.analog_mode = analog_mode
         self._drained = []
+        self._last_drained_timestamp = None
         self.make_logfile = make_logfile # currently only used for kf
         self.backend = self._get_backend(self.device_name)
         self.initialize_backend()
@@ -411,6 +412,8 @@ class EEG:
             return
         if getattr(self, "device_name", None) == "museS_athena_bfn":
             self._drained.append(self._read_athena_streams())
+            if len(self._drained[-1]["default"]):
+                self._last_drained_timestamp = self._drained[-1]["default"].index[-1]
             if self.save_fn:
                 try:
                     recording = Path(self.save_fn)
@@ -425,6 +428,7 @@ class EEG:
         chunk = self.board.get_board_data()
         if chunk is not None and getattr(chunk, "size", 0):
             self._drained.append(chunk)
+            self._last_drained_timestamp = chunk[self.timestamp_channel][-1]
         if self.save_fn:
             try:
                 self._write_brainflow_csv(self._drained_data())
@@ -546,19 +550,7 @@ class EEG:
 
     def _brainflow_push_sample(self, marker):
         newest = self.board.get_current_board_data(1)[self.timestamp_channel]
-        if not len(newest):
-            newest = self._last_drained_timestamps()
-        self.markers.append([marker, newest[-1]])
-
-    def _last_drained_timestamps(self):
-        for block in reversed(self._drained):
-            if self.device_name == "museS_athena_bfn":
-                timestamps = block["default"].index
-            else:
-                timestamps = block[self.timestamp_channel]
-            if len(timestamps):
-                return timestamps
-        return []
+        self.markers.append([marker, newest[0] if len(newest) else self._last_drained_timestamp])
 
     def get_recent_streams(self, n_samples=256):
         """Return Athena's default, auxiliary and ancillary frames, indexed by
@@ -865,6 +857,7 @@ class EEG:
             self._start_brainflow()
             self.markers = []
             self._drained = []
+            self._last_drained_timestamp = None
         elif self.backend == "muselsl":
             self._start_muse(duration)
         elif self.backend == "kernelflow":
