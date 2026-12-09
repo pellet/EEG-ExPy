@@ -2,20 +2,26 @@ import sys
 from typing import Sequence, Union
 
 GAIN_1X, GAIN_2X, GAIN_4X, GAIN_6X, GAIN_8X, GAIN_12X, GAIN_24X = range(7)
+CHANNEL_CODES = "12345678QWERTYUI"
 
 
 def cyton_ch_config(gains, n_channels: int = 8,
                     bias: Union[bool, Sequence[bool]] = True) -> str:
+    if not 1 <= n_channels <= len(CHANNEL_CODES):
+        raise ValueError(f"n_channels is {n_channels}, expected 1 to {len(CHANNEL_CODES)}")
     if isinstance(gains, int):
         gains = [gains] * n_channels
     elif len(gains) != n_channels:
         raise ValueError(f"gains has {len(gains)} entries, expected {n_channels}")
+    for gain in gains:
+        if gain not in range(7):
+            raise ValueError(f"gain code {gain} is not one of the GAIN_* constants, 0 to 6")
     if isinstance(bias, bool):
         bias = [bias] * n_channels
     elif len(bias) != n_channels:
         raise ValueError(f"bias has {len(bias)} entries, expected {n_channels}")
     return "".join(f"x{ch}0{g}0{'1' if b else '0'}10X"
-                   for ch, g, b in zip(range(1, n_channels + 1), gains, bias))
+                   for ch, g, b in zip(CHANNEL_CODES, gains, bias))
 
 
 def thinkpulse_config(n_channels: int = 8, gain_code: int = GAIN_4X,

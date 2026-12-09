@@ -66,6 +66,27 @@ def test_gains_list_wrong_length_raises():
         cyton_ch_config([GAIN_4X] * 7, bias=False)
 
 
+def test_daisy_channels_use_their_letter_codes():
+    cfg = cyton_ch_config(GAIN_4X, n_channels=16)
+    assert cfg.startswith(cyton_ch_config(GAIN_4X))
+    assert cfg.endswith(
+        "xQ020110XxW020110XxE020110XxR020110X"
+        "xT020110XxY020110XxU020110XxI020110X"
+    )
+
+
+@pytest.mark.parametrize("gains", [24, 7, -1, [GAIN_4X] * 7 + [24]])
+def test_gain_code_outside_the_constants_raises(gains):
+    with pytest.raises(ValueError):
+        cyton_ch_config(gains)
+
+
+@pytest.mark.parametrize("n_channels", [0, 17])
+def test_channel_count_the_board_cannot_have_raises(n_channels):
+    with pytest.raises(ValueError):
+        cyton_ch_config(GAIN_4X, n_channels=n_channels)
+
+
 def test_thinkpulse_config_defaults_to_gain_4x_bias_on_everywhere():
     assert thinkpulse_config() == cyton_ch_config(GAIN_4X)
 
