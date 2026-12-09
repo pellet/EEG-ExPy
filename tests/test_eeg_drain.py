@@ -1,7 +1,13 @@
 import numpy as np
+import pandas as pd
 import pytest
+from brainflow.board_shim import BoardShim, BrainFlowPresets
 
 from eegnb.devices.eeg import EEG
+
+ATHENA_PRESETS = (BrainFlowPresets.DEFAULT_PRESET, BrainFlowPresets.AUXILIARY_PRESET,
+                  BrainFlowPresets.ANCILLARY_PRESET)
+ATHENA_RATES = {"default": 256, "auxiliary": 52, "ancillary": 64}
 
 
 class _StubBoard:
@@ -68,9 +74,82 @@ def test_drain_ignores_non_brainflow_backends():
     assert eeg._drained == []
 
 
-def test_drain_leaves_the_athena_buffer_for_stop():
-    eeg = _eeg_with([np.ones((4, 3))])
-    eeg.device_name = "museS_athena_bfn"
-    eeg.board.get_board_data = lambda: pytest.fail("drain read the Athena buffer")
+class _AthenaBuffer:
+    def __init__(self, board_id):
+        self.board_id = board_id
+        self.seconds = 0
+        self.pending = {preset: [] for preset in ATHENA_PRESETS}
+
+    def record(self, seconds):
+        for preset in ATHENA_PRESETS:
+            desc = BoardShim.get_board_descr(self.board_id, preset)
+            data = np.zeros((desc["num_rows"], seconds * desc["sampling_rate"]))
+            data[desc["timestamp_channel"]] = _timestamps(desc["sampling_rate"], seconds, self.seconds)
+            self.pending[preset].append(data)
+        self.seconds += seconds
+
+    def _buffered(self, preset):
+        rows = BoardShim.get_board_descr(self.board_id, preset)["num_rows"]
+        return np.concatenate([np.empty((rows, 0))] + self.pending[preset], axis=1)
+
+    def get_board_data(self, preset=BrainFlowPresets.DEFAULT_PRESET):
+        data = self._buffered(preset)
+        self.pending[preset] = []
+        return data
+
+    def get_current_board_data(self, count, preset=BrainFlowPresets.DEFAULT_PRESET):
+        return self._buffered(preset)[:, -count:]
+
+
+def _timestamps(rate, seconds, start=0):
+    return 1000 + start + np.arange(seconds * rate) / rate
+
+
+def _athena(monkeypatch, tmp_path):
+    monkeypatch.setattr(BoardShim, "prepare_session", lambda self: None)
+    monkeypatch.setattr("eegnb.devices.eeg.sleep", lambda seconds: None)
+    eeg = EEG(device="museS_athena_bfn")
+    buffer = _AthenaBuffer(eeg.brainflow_id)
+    for method in ("start_stream", "stop_stream", "release_session"):
+        monkeypatch.setattr(eeg.board, method, lambda: None)
+    monkeypatch.setattr(eeg.board, "get_board_data", buffer.get_board_data)
+    monkeypatch.setattr(eeg.board, "get_current_board_data", buffer.get_current_board_data)
+    eeg.start(tmp_path / "trial.csv")
+    return eeg, buffer
+
+
+def test_draining_an_athena_keeps_all_three_streams(monkeypatch, tmp_path):
+    eeg, buffer = _athena(monkeypatch, tmp_path)
+    buffer.record(2)
     eeg.drain()
-    assert eeg._drained == []
+    assert len(eeg._drained) == 1
+    assert not any(buffer.pending.values())
+    for name, rate in ATHENA_RATES.items():
+        np.testing.assert_allclose(eeg._drained[0][name].index, _timestamps(rate, 2))
+        saved = pd.read_csv(tmp_path / "trial_streams" / (name + ".csv"), index_col=0)
+        np.testing.assert_allclose(saved.index, _timestamps(rate, 2))
+
+
+def test_stop_saves_the_drained_athena_blocks_then_the_rest(monkeypatch, tmp_path):
+    eeg, buffer = _athena(monkeypatch, tmp_path)
+    for seconds in (6, 4):
+        buffer.record(seconds)
+        eeg.drain()
+    buffer.record(2)
+    eeg.stop()
+    for name, rate in ATHENA_RATES.items():
+        saved = pd.read_csv(tmp_path / "trial_streams" / (name + ".csv"), index_col=0)
+        np.testing.assert_allclose(saved.index, _timestamps(rate, 12))
+    trial = pd.read_csv(tmp_path / "trial.csv")
+    np.testing.assert_allclose(trial["timestamps"], _timestamps(256, 12)[5 * 256:])
+
+
+def test_a_live_athena_read_ignores_drained_blocks(monkeypatch, tmp_path):
+    eeg, buffer = _athena(monkeypatch, tmp_path)
+    buffer.record(6)
+    eeg.drain()
+    buffer.record(2)
+    expected = _timestamps(256, 8)[-256:]
+    np.testing.assert_allclose(eeg.get_recent_streams(256)["default"].index, expected)
+    np.testing.assert_allclose(eeg.get_recent(256).index, expected)
+    assert len(eeg._drained) == 1

@@ -410,6 +410,17 @@ class EEG:
         if getattr(self, "backend", None) != "brainflow" or not self.stream_started:
             return
         if getattr(self, "device_name", None) == "museS_athena_bfn":
+            self._drained.append(self._read_athena_streams())
+            if self.save_fn:
+                try:
+                    recording = Path(self.save_fn)
+                    directory = recording.parent / (recording.stem + "_streams")
+                    directory.mkdir(exist_ok=True)
+                    for name in self._drained[-1]:
+                        pd.concat([block[name] for block in self._drained]).to_csv(
+                            directory / (name + ".csv"))
+                except Exception as exc:
+                    logger.warning("could not flush partial recording: %s", exc)
             return
         chunk = self.board.get_board_data()
         if chunk is not None and getattr(chunk, "size", 0):
@@ -452,6 +463,8 @@ class EEG:
             finally:
                 self.board.release_session()
                 self.stream_started = False
+            streams = {name: pd.concat([block[name] for block in self._drained] + [frame])
+                       for name, frame in streams.items()}
             recording = Path(self.save_fn)
             directory = recording.parent / (recording.stem + "_streams")
             directory.mkdir(exist_ok=True)
